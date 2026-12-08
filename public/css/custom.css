@@ -1,0 +1,282 @@
+:root {
+    --pastify-cream: #FFF9F0;
+    --pastify-parchment: #FDF1DF;
+    --pastify-border: #EAD6BC;
+    --pastify-brown: #9A4D1C;
+    --pastify-brown-dark: #7A3A12;
+    --pastify-espresso: #4A2312;
+    --pastify-espresso-deep: #33170B;
+    --pastify-espresso-hover: #5F3019;
+    --pastify-gold: #F4A940;
+    --pastify-gold-dark: #D9831C;
+    --pastify-terracotta: #C85A32;
+    --pastify-text: #2D1810;
+    --pastify-muted: #6E5142;
+
+    --bs-primary: #9A4D1C;
+    --bs-primary-rgb: 154, 77, 28;
+    --bs-secondary: #8A624A;
+    --bs-secondary-rgb: 138, 98, 74;
+    --bs-body-bg: #FFF9F0;
+    --bs-body-color: #2D1810;
+    --bs-link-color: #9A4D1C;
+    --bs-link-hover-color: #7A3A12;
+}
+
+body {
+    background-color: var(--pastify-cream);
+    color: var(--pastify-text);
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+}
+
+.font-serif-history {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Tombol & warna utama */
+.btn-primary {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: var(--pastify-brown);
+    --bs-btn-border-color: var(--pastify-brown);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--pastify-brown-dark);
+    --bs-btn-hover-border-color: var(--pastify-brown-dark);
+    --bs-btn-active-bg: var(--pastify-espresso);
+    --bs-btn-active-border-color: var(--pastify-espresso);
+    --bs-btn-disabled-bg: #C59B7E;
+    --bs-btn-disabled-border-color: #C59B7E;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(154, 77, 28, 0.18);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--pastify-brown);
+    --bs-btn-border-color: var(--pastify-brown);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--pastify-brown);
+    --bs-btn-hover-border-color: var(--pastify-brown);
+    --bs-btn-active-bg: var(--pastify-brown-dark);
+    --bs-btn-active-border-color: var(--pastify-brown-dark);
+    font-weight: 600;
+}
+
+.btn-warning {
+    --bs-btn-color: #2B1408;
+    --bs-btn-bg: var(--pastify-gold);
+    --bs-btn-border-color: var(--pastify-gold);
+    --bs-btn-hover-color: #2B1408;
+    --bs-btn-hover-bg: #F7B95D;
+    --bs-btn-hover-border-color: #F7B95D;
+    --bs-btn-active-bg: var(--pastify-gold-dark);
+    --bs-btn-active-border-color: var(--pastify-gold-dark);
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(244, 169, 64, 0.35);
+}
+
+.btn-cream {
+    background-color: var(--pastify-parchment);
+    color: var(--pastify-text);
+    border: 1px solid var(--pastify-border);
+    font-weight: 600;
+}
+
+.btn-cream:hover {
+    background-color: #F7E3C6;
+    color: var(--pastify-text);
+}
+
+.bg-pastify-primary {
+    background: linear-gradient(135deg, var(--pastify-brown) 0%, var(--pastify-terracotta) 100%) !important;
+    color: #FFFFFF !important;
+}
+
+.bg-pastify-parchment {
+    background-color: var(--pastify-parchment) !important;
+    color: var(--pastify-text) !important;
+}
+
+.text-pastify-primary {
+    color: var(--pastify-brown) !important;
+}
+
+/* Kartu & panel */
+.card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--pastify-border);
+    border-radius: 1rem;
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.feature-card:hover,
+.chapter-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(154, 77, 28, 0.13);
+    border-color: var(--pastify-gold);
+}
+
+.card-header {
+    background: linear-gradient(180deg, #FFF5E6 0%, #FDF1DF 100%);
+    border-bottom: 1px solid var(--pastify-border);
+    color: var(--pastify-text);
+    font-weight: 700;
+    border-top-left-radius: 1rem !important;
+    border-top-right-radius: 1rem !important;
+}
+
+/* Sidebar kiri */
+.pastify-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.pastify-sidebar {
+    width: 265px;
+    background: linear-gradient(180deg, var(--pastify-espresso) 0%, var(--pastify-espresso-deep) 100%);
+    color: #FFF9F0;
+    flex-shrink: 0;
+}
+
+.pastify-sidebar .sidebar-brand {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid rgba(255, 249, 240, 0.16);
+}
+
+.pastify-sidebar .nav-link {
+    color: #F7E8D4;
+    padding: 0.72rem 1rem;
+    margin: 0.15rem 0.75rem;
+    border-radius: 0.65rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.pastify-sidebar .nav-link:hover {
+    background-color: var(--pastify-espresso-hover);
+    color: #FFFFFF;
+    transform: translateX(2px);
+}
+
+.pastify-sidebar .nav-link.active {
+    background: linear-gradient(135deg, var(--pastify-gold) 0%, var(--pastify-gold-dark) 100%);
+    color: #2B1408;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(244, 169, 64, 0.32);
+}
+
+.pastify-sidebar .nav-section-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #E3BA89;
+    padding: 0.9rem 1.25rem 0.35rem;
+    font-weight: 700;
+}
+
+.pastify-topbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--pastify-border);
+}
+
+.pastify-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tabel & DataTables */
+.table thead th {
+    background-color: var(--pastify-parchment);
+    color: var(--pastify-text);
+    border-bottom: 2px solid var(--pastify-border);
+}
+
+.page-link {
+    color: var(--pastify-brown);
+}
+
+.page-item.active .page-link {
+    background-color: var(--pastify-brown);
+    border-color: var(--pastify-brown);
+    color: #FFFFFF;
+}
+
+/* Form control */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--pastify-brown);
+    box-shadow: 0 0 0 0.2rem rgba(154, 77, 28, 0.2);
+}
+
+/* Kartu pilihan kuis & kronologi */
+.quiz-option-label {
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.quiz-option-label:hover {
+    background-color: var(--pastify-cream) !important;
+    border-color: var(--pastify-brown) !important;
+}
+
+.quiz-option-label:has(input:checked) {
+    background-color: var(--pastify-parchment) !important;
+    border-color: var(--pastify-brown) !important;
+    font-weight: 600;
+}
+
+.kronologi-card:hover {
+    border-color: var(--pastify-brown);
+}
+
+/* Responsif desktop & mobile */
+@media (min-width: 992px) {
+    .pastify-sidebar.offcanvas-lg {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 265px;
+        height: 100vh !important;
+        z-index: 1030;
+    }
+
+    .pastify-main {
+        margin-left: 265px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .pastify-sidebar.offcanvas-lg {
+        background: linear-gradient(180deg, var(--pastify-espresso) 0%, var(--pastify-espresso-deep) 100%);
+        color: #FFF9F0;
+        width: 270px;
+    }
+}
+
+/* Cetak QR Code */
+@media print {
+    .pastify-sidebar,
+    .pastify-topbar,
+    footer,
+    .no-print {
+        display: none !important;
+    }
+
+    .pastify-main {
+        margin-left: 0 !important;
+    }
+
+    body {
+        background: #FFFFFF !important;
+    }
+
+    .qr-print-area {
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
