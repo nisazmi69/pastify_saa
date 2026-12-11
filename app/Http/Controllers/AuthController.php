@@ -15,8 +15,9 @@ class AuthController extends Controller
 {
     public function showLogin(): View|RedirectResponse
     {
-        if (Auth::check()) {
-            return $this->redirectByRole(Auth::user());
+        $user = Auth::user();
+        if ($user instanceof User) {
+            return $this->redirectByRole($user);
         }
 
         return view('auth.login');
@@ -34,11 +35,12 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            $request->session()->regenerate();
+            $request->session()->regenerate(); // id baru
 
-            $user = Auth::user()->load('role');
-
-            return $this->redirectByRole($user);
+            $user = Auth::user();
+            if ($user instanceof User) {
+                return $this->redirectByRole($user->load('role'));
+            }
         }
 
         return back()
@@ -48,8 +50,9 @@ class AuthController extends Controller
 
     public function showRegister(): View|RedirectResponse
     {
-        if (Auth::check()) {
-            return $this->redirectByRole(Auth::user());
+        $user = Auth::user();
+        if ($user instanceof User) {
+            return $this->redirectByRole($user);
         }
 
         $classes = SchoolClass::orderBy('name')->get();
@@ -77,7 +80,7 @@ class AuthController extends Controller
         ]);
 
         // Pendaftaran mandiri selalu menggunakan role siswa (tidak ada registrasi guru).
-        $siswaRole = Role::where('name', 'siswa')->firstOrFail();
+        $siswaRole = Role::firstOrCreate(['name' => 'siswa']);
 
         $user = User::create([
             'name' => $validated['name'],

@@ -35,9 +35,9 @@ class GameItemController extends Controller
                     $query->whereHas('chapter', fn ($q) => $q->where('title', 'like', "%{$keyword}%"));
                 })
                 ->editColumn('game_type', function (GameItem $item) {
-                    return $item->game_type === 'tebak'
-                        ? '<span class="badge bg-info text-dark">Tebak Tokoh/Peristiwa</span>'
-                        : '<span class="badge bg-warning text-dark">Susun Kronologi</span>';
+                    $meta = GameItem::modeMeta($item->game_type);
+
+                    return '<span class="badge ' . $meta['badge'] . '">' . e($meta['label']) . '</span>';
                 })
                 ->editColumn('clue_text', fn (GameItem $item) => str($item->clue_text)->limit(70))
                 ->editColumn('order_no', fn (GameItem $item) => $item->order_no ?? '-')

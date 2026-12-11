@@ -23,7 +23,7 @@
 
             <dt class="col-sm-3">Jenis Game</dt>
             <dd class="col-sm-9">
-                {{ $gameItem->game_type === 'tebak' ? 'Game 1: Tebak Tokoh / Peristiwa' : 'Game 2: Susun Kronologi' }}
+                {{ \App\Models\GameItem::modeMeta($gameItem->game_type)['label'] }}
             </dd>
 
             @if ($gameItem->game_type === 'kronologi')

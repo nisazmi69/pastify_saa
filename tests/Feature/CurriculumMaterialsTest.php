@@ -56,7 +56,11 @@ class CurriculumMaterialsTest extends TestCase
 
         $this->get(route('siswa.games.index'))
             ->assertOk()
-            ->assertSee('Main Tebak Tokoh/Peristiwa')
-            ->assertSee('Main Susun Kronologi');
+            ->assertSee('Main Tebak Tokoh / Peristiwa')
+            ->assertSee('Main Kartu Memori')
+            ->assertSee('Main Susun Kronologi')
+            ->assertSee('Main Benar atau Salah Cepat')
+            ->assertSee('Main Tebak Petunjuk Bertahap')
+            ->assertSee('Main Susun Kata');
     }
 }

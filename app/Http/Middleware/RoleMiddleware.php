@@ -8,9 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
-    /**
-     * Memastikan pengguna yang masuk memiliki salah satu role yang diizinkan.
-     */
+    // masuk role yg dizinin
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();

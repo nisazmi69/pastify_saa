@@ -48,7 +48,12 @@ class AttemptController extends Controller
 
         $totalQuestions = $attempt->attemptAnswers->count();
         $correctCount = $attempt->attemptAnswers->where('is_correct', true)->count();
+        $hasPerfectScore = Attempt::query()
+            ->where('user_id', $request->user()->id)
+            ->where('quiz_id', $attempt->quiz_id)
+            ->where('score', '>=', 100)
+            ->exists();
 
-        return view('siswa.attempts.show', compact('attempt', 'totalQuestions', 'correctCount'));
+        return view('siswa.attempts.show', compact('attempt', 'totalQuestions', 'correctCount', 'hasPerfectScore'));
     }
 }

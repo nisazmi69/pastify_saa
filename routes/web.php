@@ -54,7 +54,6 @@ Route::middleware(['auth', 'role:guru'])
 
         Route::get('/results', [ResultController::class, 'index'])->name('results.index');
         Route::get('/results/export/excel', [ResultController::class, 'exportExcel'])->name('results.export.excel');
-        Route::get('/results/export/pdf', [ResultController::class, 'exportPdf'])->name('results.export.pdf');
         Route::get('/results/{attempt}', [ResultController::class, 'show'])->name('results.show');
     });
 
@@ -74,7 +73,15 @@ Route::middleware(['auth', 'role:siswa'])
         Route::get('/games', [GameController::class, 'index'])->name('games.index');
         Route::get('/games/tebak/{chapter}', [GameController::class, 'playTebak'])->name('games.tebak.play');
         Route::post('/games/tebak/{chapter}', [GameController::class, 'submitTebak'])->name('games.tebak.submit');
+        Route::get('/games/memori/{chapter}', [GameController::class, 'playMemori'])->name('games.memori.play');
+        Route::post('/games/memori/{chapter}', [GameController::class, 'submitMemori'])->name('games.memori.submit');
         Route::get('/games/kronologi/{chapter}', [GameController::class, 'playKronologi'])->name('games.kronologi.play');
         Route::post('/games/kronologi/{chapter}', [GameController::class, 'submitKronologi'])->name('games.kronologi.submit');
+        Route::get('/games/benar-salah/{chapter}', [GameController::class, 'playBenarSalah'])->name('games.benar_salah.play');
+        Route::post('/games/benar-salah/{chapter}', [GameController::class, 'submitBenarSalah'])->name('games.benar_salah.submit');
+        Route::get('/games/petunjuk-bertahap/{chapter}', [GameController::class, 'playPetunjukBertahap'])->name('games.petunjuk_bertahap.play');
+        Route::post('/games/petunjuk-bertahap/{chapter}', [GameController::class, 'submitPetunjukBertahap'])->name('games.petunjuk_bertahap.submit');
+        Route::get('/games/susun-kata/{chapter}', [GameController::class, 'playSusunKata'])->name('games.susun_kata.play');
+        Route::post('/games/susun-kata/{chapter}', [GameController::class, 'submitSusunKata'])->name('games.susun_kata.submit');
         Route::get('/leaderboard', [GameController::class, 'leaderboard'])->name('leaderboard');
     });

@@ -11,8 +11,9 @@
                 <label for="game_type" class="form-label small fw-semibold">Jenis Game</label>
                 <select name="game_type" id="game_type" class="form-select">
                     <option value="">Semua Game</option>
-                    <option value="tebak" {{ $gameType === 'tebak' ? 'selected' : '' }}>Tebak Tokoh / Peristiwa</option>
-                    <option value="kronologi" {{ $gameType === 'kronologi' ? 'selected' : '' }}>Susun Kronologi</option>
+                    @foreach ($modeOptions as $typeKey => $typeLabel)
+                        <option value="{{ $typeKey }}" {{ $gameType === $typeKey ? 'selected' : '' }}>{{ $typeLabel }}</option>
+                    @endforeach
                 </select>
             </div>
             <div class="col-12 col-md-5">
@@ -60,6 +61,7 @@
                     </thead>
                     <tbody>
                         @foreach ($scores as $index => $entry)
+                            @php $meta = \App\Models\GameItem::modeMeta($entry->game_type); @endphp
                             <tr>
                                 <td>
                                     @if ($index === 0)
@@ -75,7 +77,7 @@
                                 <td class="fw-semibold">{{ $entry->user?->name ?? '-' }}</td>
                                 <td>{{ $entry->user?->schoolClass?->name ?? '-' }}</td>
                                 <td>
-                                    {{ $entry->game_type === 'tebak' ? 'Tebak Tokoh/Peristiwa' : 'Susun Kronologi' }}
+                                    <span class="badge {{ $meta['badge'] }}">{{ $meta['label'] }}</span>
                                 </td>
                                 <td>Bab {{ $entry->chapter?->order }}: {{ $entry->chapter?->title }}</td>
                                 <td><span class="badge bg-pastify-primary fs-6">{{ $entry->score }}</span></td>

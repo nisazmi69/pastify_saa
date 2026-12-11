@@ -22,9 +22,15 @@
 </div>
 
 <div class="d-flex flex-wrap gap-2 mb-4">
-    <a href="{{ route('siswa.quizzes.start', $attempt->quiz) }}" class="btn btn-primary btn-lg">
-        <i class="bi bi-arrow-repeat me-1"></i> Kerjakan Ulang Kuis
-    </a>
+    @if ($hasPerfectScore)
+        <button type="button" class="btn btn-secondary btn-lg" disabled>
+            <i class="bi bi-lock-fill me-1"></i> Nilai Sudah 100
+        </button>
+    @else
+        <a href="{{ route('siswa.quizzes.start', $attempt->quiz) }}" class="btn btn-primary btn-lg">
+            <i class="bi bi-arrow-repeat me-1"></i> Kerjakan Ulang Kuis
+        </a>
+    @endif
     <a href="{{ route('siswa.attempts.index') }}" class="btn btn-outline-secondary btn-lg">
         <i class="bi bi-clock-history me-1"></i> Riwayat Nilai
     </a>
@@ -62,6 +68,7 @@
 
             <div class="list-group mb-3">
                 @foreach ($options as $letter => $text)
+                    @continue(blank($text))
                     @php
                         $isKey = strtoupper($question->correct_answer) === $letter;
                         $isChosen = $answer->chosen_answer && strtoupper($answer->chosen_answer) === $letter;

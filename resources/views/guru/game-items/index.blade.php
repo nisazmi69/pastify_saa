@@ -10,8 +10,9 @@
         <div class="d-flex flex-wrap align-items-center gap-2">
             <select id="filterGameType" class="form-select form-select-sm" style="width: auto;">
                 <option value="">Semua Jenis Game</option>
-                <option value="tebak">Tebak Tokoh / Peristiwa</option>
-                <option value="kronologi">Susun Kronologi</option>
+                @foreach (\App\Models\GameItem::modeOptions() as $typeKey => $typeLabel)
+                    <option value="{{ $typeKey }}">{{ $typeLabel }}</option>
+                @endforeach
             </select>
             <a href="{{ route('guru.game-items.create') }}" class="btn btn-primary btn-lg">
                 <i class="bi bi-plus-lg me-1"></i> Tambah Item Game

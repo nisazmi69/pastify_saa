@@ -29,13 +29,25 @@
                     @error('chapter_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
-                <div class="col-md-6">
-                    <label for="status" class="form-label fw-semibold">Status Publikasi</label>
-                    <select class="form-select @error('status') is-invalid @enderror" id="status" name="status" required>
-                        <option value="draft" {{ old('status') === 'draft' ? 'selected' : '' }}>Draft (belum tampil ke siswa)</option>
-                        <option value="publish" {{ old('status', 'publish') === 'publish' ? 'selected' : '' }}>Publish (tampil ke siswa)</option>
-                    </select>
-                    @error('status')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                <div class="col-md-6 d-flex align-items-end">
+                    @php
+                        $isPublished = old('_token') !== null ? (bool) old('is_published') : true;
+                    @endphp
+                    <div class="form-check mb-2">
+                        <input type="hidden" name="has_publish_checkbox" value="1">
+                        <input
+                            class="form-check-input @error('status') is-invalid @enderror"
+                            type="checkbox"
+                            id="is_published"
+                            name="is_published"
+                            value="1"
+                            {{ $isPublished ? 'checked' : '' }}
+                        >
+                        <label class="form-check-label fw-semibold" for="is_published">
+                            Publikasikan materi (tampil ke siswa)
+                        </label>
+                        @error('status')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                    </div>
                 </div>
 
                 <div class="col-12">

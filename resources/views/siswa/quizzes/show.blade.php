@@ -35,7 +35,14 @@
                     </li>
                 </ul>
 
-                @if ($quiz->questions_count > 0)
+                @if ($hasPerfectScore)
+                    <div class="alert alert-success mb-3">
+                        <i class="bi bi-award-fill me-1"></i> Selamat! Nilai Anda sudah mencapai <strong>100</strong>. Kuis ini sudah tuntas dan tidak dapat dikerjakan ulang.
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-lg w-100" disabled>
+                        <i class="bi bi-lock-fill me-1"></i> Mulai Kerjakan Kuis (Nilai Sudah 100)
+                    </button>
+                @elseif ($quiz->questions_count > 0)
                     <a href="{{ route('siswa.quizzes.start', $quiz) }}" class="btn btn-primary btn-lg w-100">
                         <i class="bi bi-pencil-square me-1"></i> Mulai Kerjakan Kuis
                     </a>

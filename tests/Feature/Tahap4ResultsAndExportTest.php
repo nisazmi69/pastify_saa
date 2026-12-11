@@ -64,7 +64,7 @@ class Tahap4ResultsAndExportTest extends TestCase
         $this->get(route('guru.results.show', $attempt))->assertOk()->assertSee('Rincian Jawaban Siswa');
     }
 
-    public function test_export_excel_dan_pdf_mengikuti_filter_aktif(): void
+    public function test_export_excel_mengikuti_filter_aktif(): void
     {
         $this->seed();
         $guru = User::where('email', 'guru@gmail.com')->firstOrFail();
@@ -84,14 +84,6 @@ class Tahap4ResultsAndExportTest extends TestCase
         $this->assertStringContainsString(
             'spreadsheetml.sheet',
             (string) $excelResponse->headers->get('content-type')
-        );
-
-        // Download PDF
-        $pdfResponse = $this->get(route('guru.results.export.pdf', ['user_id' => $siswa1->id]));
-        $pdfResponse->assertOk();
-        $this->assertStringContainsString(
-            'application/pdf',
-            (string) $pdfResponse->headers->get('content-type')
         );
     }
 }

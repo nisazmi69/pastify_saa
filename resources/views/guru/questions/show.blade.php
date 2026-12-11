@@ -21,6 +21,7 @@
 
         <div class="list-group mb-4">
             @foreach (['A' => $question->option_a, 'B' => $question->option_b, 'C' => $question->option_c, 'D' => $question->option_d, 'E' => $question->option_e] as $letter => $text)
+                @continue(blank($text))
                 @php $isCorrect = $question->correct_answer === $letter; @endphp
                 <div class="list-group-item {{ $isCorrect ? 'list-group-item-success fw-semibold' : '' }}">
                     <span class="me-2">{{ $letter }}.</span> {{ $text }}

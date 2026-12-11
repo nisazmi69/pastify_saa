@@ -162,7 +162,7 @@
                         <div class="lottie-box" data-lottie-src="{{ asset('animations/kuis.json') }}?v=2" aria-label="Animasi Kuis Pilihan Ganda"></div>
                         <h3 class="h5 fw-bold font-serif-history mb-2">Kuis Berdurasi &amp; Pembahasan</h3>
                         <p class="text-muted mb-0">
-                            Soal dan pilihan acak dengan timer otomatis. Setelah selesai, nilai langsung muncul bersama pembahasan tiap soal dan rekap PDF/Excel untuk guru.
+                            Soal dan pilihan acak dengan timer otomatis. Setelah selesai, nilai langsung muncul bersama pembahasan tiap soal dan rekap Excel untuk guru.
                         </p>
                     </div>
                 </div>
@@ -214,7 +214,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>    
     <script src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>

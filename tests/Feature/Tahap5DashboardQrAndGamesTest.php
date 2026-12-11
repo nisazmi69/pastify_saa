@@ -166,9 +166,10 @@ class Tahap5DashboardQrAndGamesTest extends TestCase
             'score' => 20,
         ]);
 
-        // Game 2: Susun Kronologi (5 item di Bab 1, posisi 0,1,2 benar, tukar 3 & 4 -> 3 benar = 30 poin)
-        $this->get(route('siswa.games.kronologi.play', $chapter1))->assertOk();
-        $kronologiItems = GameItem::where('chapter_id', $chapter1->id)
+        // Game 3 (Bab 3): Susun Kronologi (5 item di Bab 3, posisi 0,1,2 benar, tukar 3 & 4 -> 3 benar = 30 poin)
+        $chapter3 = Chapter::where('order', 3)->firstOrFail();
+        $this->get(route('siswa.games.kronologi.play', $chapter3))->assertOk();
+        $kronologiItems = GameItem::where('chapter_id', $chapter3->id)
             ->where('game_type', 'kronologi')
             ->orderBy('order_no')
             ->get()
@@ -182,19 +183,19 @@ class Tahap5DashboardQrAndGamesTest extends TestCase
             $kronologiItems[3]->id,
         ];
 
-        $this->post(route('siswa.games.kronologi.submit', $chapter1), ['order' => $order])
+        $this->post(route('siswa.games.kronologi.submit', $chapter3), ['order' => $order])
             ->assertOk()
             ->assertSee('30');
 
         $this->assertDatabaseHas('game_scores', [
             'user_id' => $siswa->id,
             'game_type' => 'kronologi',
-            'chapter_id' => $chapter1->id,
+            'chapter_id' => $chapter3->id,
             'score' => 30,
         ]);
 
         // Leaderboard
-        $this->get(route('siswa.leaderboard', ['game_type' => 'kronologi', 'chapter_id' => $chapter1->id]))
+        $this->get(route('siswa.leaderboard', ['game_type' => 'kronologi', 'chapter_id' => $chapter3->id]))
             ->assertOk()
             ->assertSee($siswa->name)
             ->assertSee('30');

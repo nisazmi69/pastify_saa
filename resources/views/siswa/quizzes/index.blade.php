@@ -31,6 +31,9 @@
                             @if ($quiz->my_attempts_count > 0)
                                 <span class="badge bg-success-subtle text-success border border-success-subtle">
                                     Dikerjakan {{ $quiz->my_attempts_count }}x &bull; Skor Terbaik: {{ $quiz->my_best_score }}
+                                    @if ((int) $quiz->my_best_score >= 100)
+                                        (Tuntas)
+                                    @endif
                                 </span>
                             @else
                                 <span class="badge bg-light text-dark border">Belum pernah dikerjakan</span>

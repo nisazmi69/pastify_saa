@@ -11,6 +11,15 @@ class UpdateMaterialRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->boolean('has_publish_checkbox') || ! $this->has('status')) {
+            $this->merge([
+                'status' => $this->boolean('is_published') ? 'publish' : 'draft',
+            ]);
+        }
+    }
+
     public function rules(): array
     {
         return [

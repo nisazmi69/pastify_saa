@@ -11,9 +11,6 @@
             <a id="btnExportExcel" href="{{ route('guru.results.export.excel') }}" class="btn btn-success btn-sm">
                 <i class="bi bi-file-earmark-excel me-1"></i> Export Excel (.xlsx)
             </a>
-            <a id="btnExportPdf" href="{{ route('guru.results.export.pdf') }}" class="btn btn-danger btn-sm">
-                <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
-            </a>
         </div>
     </div>
     <div class="card-body">
@@ -129,7 +126,6 @@
 <script>
     $(function () {
         const excelBaseUrl = "{{ route('guru.results.export.excel') }}";
-        const pdfBaseUrl = "{{ route('guru.results.export.pdf') }}";
 
         function getFilterParams() {
             return {
@@ -153,7 +149,6 @@
             });
             const qs = params.toString();
             $('#btnExportExcel').attr('href', qs ? excelBaseUrl + '?' + qs : excelBaseUrl);
-            $('#btnExportPdf').attr('href', qs ? pdfBaseUrl + '?' + qs : pdfBaseUrl);
         }
 
         const table = $('#resultsTable').DataTable({

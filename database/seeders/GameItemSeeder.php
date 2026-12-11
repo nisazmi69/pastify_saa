@@ -16,380 +16,243 @@ class GameItemSeeder extends Seeder
 
         $chapters = Chapter::orderBy('order')->get()->keyBy('order');
 
-        // Bersihkan item pengganti dari versi seeder 6-bab sebelumnya agar Bab 1-5 kembali ke soal awal.
-        $this->restorePreviousBab1To5Items($chapters, $guru->id);
+        // Bersihkan item lama agar tiap bab hanya memiliki 1 mode game unik yang sesuai materinya.
+        GameItem::query()->delete();
 
-        // Hanya isi slot yang masih "(Belum tersedia)": Tebak Bab 6 (jika kosong) & Kronologi Bab 2, 3, 4, 6 (jika < 2).
-        $missingTebakByChapter = [
-            6 => [
+        $itemsByChapter = [
+            // Bab 1: Tebak Tokoh / Peristiwa (5 soal)
+            1 => [
                 [
-                    'clue_text' => 'Presiden RI ketiga yang membuka era Reformasi, kebebasan pers, pemilu multipartai 1999, dan otonomi daerah.',
-                    'answer' => 'B.J. Habibie',
+                    'game_type' => 'tebak',
+                    'clue_text' => 'Pemimpin ekspedisi pertama Belanda dengan empat kapal yang mendarat di Pelabuhan Banten pada Juni 1596.',
+                    'answer' => 'Cornelis de Houtman',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Presiden RI keempat yang dikenal sebagai Bapak Pluralisme dan memulihkan hak-hak sipil warga Tionghoa di Indonesia.',
-                    'answer' => 'Abdurrahman Wahid',
+                    'game_type' => 'tebak',
+                    'clue_text' => 'Pemimpin Kesultanan Ternate yang melanjutkan perjuangan Sultan Hairun hingga berhasil mengusir Portugis dari Ternate pada tahun 1575.',
+                    'answer' => 'Sultan Baabullah',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Presiden wanita pertama Republik Indonesia yang mengawal berdirinya KPK, Mahkamah Konstitusi, dan Pemilu langsung 2004.',
-                    'answer' => 'Megawati Soekarnoputri',
+                    'game_type' => 'tebak',
+                    'clue_text' => 'Gubernur Jenderal pada masa pengaruh Prancis yang membangun Jalan Raya Pos dari Anyer hingga Panarukan.',
+                    'answer' => 'Herman Willem Daendels',
+                    'order_no' => null,
+                ],
+                [
+                    'game_type' => 'tebak',
+                    'clue_text' => 'Pemimpin Perang Jawa (1825–1830) yang dipicu pemasangan patok jalan di tanah makam leluhurnya di Tegalrejo.',
+                    'answer' => 'Pangeran Diponegoro',
+                    'order_no' => null,
+                ],
+                [
+                    'game_type' => 'tebak',
+                    'clue_text' => 'Pahlawan wanita dari Aceh yang gigih melanjutkan perlawanan bersenjata melawan Belanda setelah gugurnya Teuku Umar.',
+                    'answer' => 'Cut Nyak Dien',
+                    'order_no' => null,
                 ],
             ],
-        ];
 
-        foreach ($missingTebakByChapter as $chapterOrder => $items) {
-            $chapter = $chapters->get($chapterOrder);
-            if (! $chapter) {
-                continue;
-            }
-
-            if ($chapter->gameItems()->where('game_type', 'tebak')->count() > 0) {
-                continue;
-            }
-
-            foreach ($items as $item) {
-                GameItem::create([
-                    'chapter_id' => $chapter->id,
-                    'game_type' => 'tebak',
-                    'clue_text' => $item['clue_text'],
-                    'image_url' => null,
-                    'answer' => $item['answer'],
-                    'order_no' => null,
-                    'created_by' => $guru->id,
-                ]);
-            }
-        }
-
-        $missingKronologiByChapter = [
+            // Bab 2: Kartu Memori — cocokkan Tokoh dengan Organisasi / Peristiwanya (6 pasangan)
             2 => [
                 [
-                    'clue_text' => 'Lahirnya organisasi modern pertama yang menandai Kebangkitan Nasional Indonesia.',
-                    'answer' => 'Berdirinya Budi Utomo (20 Mei 1908)',
-                    'order_no' => 1,
+                    'game_type' => 'memori',
+                    'answer' => 'dr. Wahidin Sudirohusodo',
+                    'clue_text' => 'Penggagas berdirinya organisasi modern pertama Budi Utomo (20 Mei 1908)',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Tiga Serangkai mendirikan partai politik pertama yang tegas menuntut kemerdekaan Hindia.',
-                    'answer' => 'Berdirinya Indische Partij (1912)',
-                    'order_no' => 2,
+                    'game_type' => 'memori',
+                    'answer' => 'H.O.S. Tjokroaminoto',
+                    'clue_text' => 'Pemimpin besar Sarekat Islam sekaligus guru politik tokoh pergerakan nasional',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Dewan Rakyat bentukan pemerintah kolonial bersidang pertama kali menjelang akhir Perang Dunia I.',
-                    'answer' => 'Sidang Perdana Volksraad (1918)',
-                    'order_no' => 3,
+                    'game_type' => 'memori',
+                    'answer' => 'Ki Hajar Dewantara',
+                    'clue_text' => 'Pendiri perguruan Taman Siswa (1922) dan salah satu anggota Tiga Serangkai',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Soekarno dan kawan-kawan mendirikan Partai Nasional Indonesia di Bandung.',
-                    'answer' => 'Berdirinya PNI (4 Juli 1927)',
-                    'order_no' => 4,
+                    'game_type' => 'memori',
+                    'answer' => 'Ir. Soekarno',
+                    'clue_text' => 'Pendiri Partai Nasional Indonesia (PNI, 1927) dan penulis pembelaan Indonesia Menggugat',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Kongres Pemuda II mengikrarkan satu tumpah darah, satu bangsa, dan bahasa Indonesia.',
-                    'answer' => 'Ikrar Sumpah Pemuda (28 Oktober 1928)',
-                    'order_no' => 5,
+                    'game_type' => 'memori',
+                    'answer' => 'W.R. Supratman',
+                    'clue_text' => 'Pencipta lagu kebangsaan Indonesia Raya yang diperdengarkan pada Kongres Pemuda II (1928)',
+                    'order_no' => null,
+                ],
+                [
+                    'game_type' => 'memori',
+                    'answer' => 'R.A. Kartini',
+                    'clue_text' => 'Pelopor emansipasi perempuan pribumi melalui pendidikan dan surat-suratnya',
+                    'order_no' => null,
                 ],
             ],
+
+            // Bab 3: Susun Kronologi — Pendudukan Jepang, Proklamasi, & Sidang PPKI (5 peristiwa)
             3 => [
                 [
-                    'clue_text' => 'Belanda menyerah tanpa syarat kepada tentara Jepang di Subang, Jawa Barat.',
+                    'game_type' => 'kronologi',
+                    'clue_text' => '8 Maret 1942 — Letjen Hein ter Poorten menyerah tanpa syarat kepada Letjen Hitoshi Imamura di Subang, Jawa Barat.',
                     'answer' => 'Perjanjian Kalijati (8 Maret 1942)',
                     'order_no' => 1,
                 ],
                 [
-                    'clue_text' => 'Jepang menyerah tanpa syarat kepada Sekutu dan menimbulkan kekosongan kekuasaan.',
-                    'answer' => 'Kapitulasi Jepang kepada Sekutu (15 Agustus 1945)',
+                    'game_type' => 'kronologi',
+                    'clue_text' => '14 Februari 1945 — Shodancho Supriyadi memimpin perlawanan tentara PETA menentang penindasan Jepang.',
+                    'answer' => 'Pemberontakan PETA di Blitar (14 Februari 1945)',
                     'order_no' => 2,
                 ],
                 [
-                    'clue_text' => 'Golongan muda mengamankan Soekarno dan Hatta ke Karawang agar segera memproklamasikan kemerdekaan.',
+                    'game_type' => 'kronologi',
+                    'clue_text' => '16 Agustus 1945 — Golongan muda mengamankan Soekarno dan Hatta ke Karawang agar segera memproklamasikan kemerdekaan.',
                     'answer' => 'Peristiwa Rengasdengklok (16 Agustus 1945)',
                     'order_no' => 3,
                 ],
                 [
-                    'clue_text' => 'Pembacaan teks Proklamasi Kemerdekaan di Jalan Pegangsaan Timur No. 56 Jakarta.',
+                    'game_type' => 'kronologi',
+                    'clue_text' => '17 Agustus 1945 — Pembacaan teks Proklamasi Kemerdekaan di Jalan Pegangsaan Timur No. 56 Jakarta.',
                     'answer' => 'Proklamasi Kemerdekaan RI (17 Agustus 1945)',
                     'order_no' => 4,
                 ],
                 [
-                    'clue_text' => 'PPKI mengesahkan UUD 1945 dan memilih Soekarno–Hatta sebagai Presiden dan Wakil Presiden.',
+                    'game_type' => 'kronologi',
+                    'clue_text' => '18 Agustus 1945 — PPKI mengesahkan UUD 1945 serta memilih Soekarno dan Mohammad Hatta sebagai Presiden dan Wakil Presiden.',
                     'answer' => 'Sidang Pertama PPKI (18 Agustus 1945)',
                     'order_no' => 5,
                 ],
             ],
+
+            // Bab 4: Benar atau Salah Cepat — Perjuangan Mempertahankan Kemerdekaan (6 pernyataan)
             4 => [
                 [
-                    'clue_text' => 'Pertempuran heroik rakyat Surabaya melawan ultimatum pasukan Sekutu.',
-                    'answer' => 'Pertempuran Surabaya (10 November 1945)',
-                    'order_no' => 1,
+                    'game_type' => 'benar_salah',
+                    'clue_text' => 'Pertempuran 10 November 1945 di Surabaya dipicu ultimatum Sekutu setelah tewasnya Brigadir Jenderal A.W.S. Mallaby.',
+                    'answer' => 'Benar',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Belanda mengakui secara de facto wilayah RI meliputi Jawa, Madura, dan Sumatera.',
-                    'answer' => 'Perundingan Linggarjati (1946–1947)',
-                    'order_no' => 2,
+                    'game_type' => 'benar_salah',
+                    'clue_text' => 'Taktik pengepungan rangkap "Supit Urang" pada Pertempuran Ambarawa dipimpin oleh Kolonel A.H. Nasution.',
+                    'answer' => 'Salah',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Perundingan di atas kapal perang AS setelah Agresi Militer I yang menetapkan Garis Van Mook.',
-                    'answer' => 'Perjanjian Renville (Januari 1948)',
-                    'order_no' => 3,
+                    'game_type' => 'benar_salah',
+                    'clue_text' => 'Dalam Perundingan Linggarjati, Belanda mengakui secara de facto wilayah RI meliputi Jawa, Madura, dan Sumatera.',
+                    'answer' => 'Benar',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'TNI berhasil menduduki Yogyakarta selama 6 jam dan membuka mata dunia atas kekuatan RI.',
-                    'answer' => 'Serangan Umum 1 Maret 1949',
-                    'order_no' => 4,
+                    'game_type' => 'benar_salah',
+                    'clue_text' => 'Pemerintah Darurat Republik Indonesia (PDRI) di Bukittinggi saat Agresi Militer II dipimpin oleh Sjafruddin Prawiranegara.',
+                    'answer' => 'Benar',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Belanda resmi mengakui kedaulatan Indonesia sebagai tindak lanjut Konferensi Meja Bundar.',
-                    'answer' => 'Pengakuan Kedaulatan Hasil KMB (27 Desember 1949)',
-                    'order_no' => 5,
+                    'game_type' => 'benar_salah',
+                    'clue_text' => 'Garis Demarkasi Van Mook yang mempersempit wilayah RI merupakan hasil dari Konferensi Meja Bundar (KMB).',
+                    'answer' => 'Salah',
+                    'order_no' => null,
+                ],
+                [
+                    'game_type' => 'benar_salah',
+                    'clue_text' => 'Pengakuan kedaulatan Indonesia oleh Belanda hasil Konferensi Meja Bundar dilaksanakan pada 27 Desember 1949.',
+                    'answer' => 'Benar',
+                    'order_no' => null,
                 ],
             ],
+
+            // Bab 5: Tebak Petunjuk Bertahap — Masa Perjuangan, Demokrasi Liberal & Terpimpin (5 soal x 3 petunjuk)
+            5 => [
+                [
+                    'game_type' => 'petunjuk_bertahap',
+                    'clue_text' => "Kebijakan ekonomi ini diterbitkan pemerintah RI pada Oktober 1946 untuk menggantikan tiga mata uang yang memicu hiperinflasi.\nBerlaku resmi mulai 30 Oktober 1946 sehingga tanggal tersebut diperingati sebagai Hari Keuangan Nasional.\nSingkatannya terdiri atas tiga huruf: ORI.",
+                    'answer' => 'Oeang Republik Indonesia',
+                    'order_no' => null,
+                ],
+                [
+                    'game_type' => 'petunjuk_bertahap',
+                    'clue_text' => "Peristiwa diplomasi besar ini berlangsung pada 18–24 April 1955 pada masa Kabinet Ali Sastroamidjojo I.\nPertemuan 29 negara di Gedung Merdeka Bandung ini melahirkan Dasasila Bandung.\nSering disingkat KAA dan memperkuat politik luar negeri bebas aktif.",
+                    'answer' => 'Konferensi Asia-Afrika',
+                    'order_no' => null,
+                ],
+                [
+                    'game_type' => 'petunjuk_bertahap',
+                    'clue_text' => "Dicetuskan pada 13 Desember 1957 oleh Perdana Menteri Kabinet Karya (kabinet zaken).\nMengubah batas laut teritorial Indonesia dari 3 mil tiap pulau menjadi 12 mil dari garis pangkal kepulauan.\nMenegaskan laut Nusantara sebagai pemersatu wilayah NKRI dan diakui PBB lewat UNCLOS 1982.",
+                    'answer' => 'Deklarasi Djuanda',
+                    'order_no' => null,
+                ],
+                [
+                    'game_type' => 'petunjuk_bertahap',
+                    'clue_text' => "Kebijakan moneter pada 20 Maret 1950 untuk menekan inflasi dan mengisi kas negara.\nDicetuskan oleh Menteri Keuangan Syafruddin Prawiranegara pada masa RIS.\nDilakukan dengan memotong fisik uang kertas nominal Rp5 ke atas menjadi dua bagian.",
+                    'answer' => 'Gunting Syafruddin',
+                    'order_no' => null,
+                ],
+                [
+                    'game_type' => 'petunjuk_bertahap',
+                    'clue_text' => "Dikeluarkan Presiden Soekarno di Istana Merdeka setelah Dewan Konstituante hasil Pemilu 1955 gagal menetapkan dasar negara.\nMenandai berakhirnya masa Demokrasi Liberal (UUDS 1950) dan dimulainya Demokrasi Terpimpin.\nSalah satu isinya membubarkan Konstituante dan memberlakukan kembali UUD 1945 pada 5 Juli 1959.",
+                    'answer' => 'Dekrit Presiden 5 Juli 1959',
+                    'order_no' => null,
+                ],
+            ],
+
+            // Bab 6: Susun Kata — Orde Baru & Reformasi (5 kata)
             6 => [
                 [
-                    'clue_text' => 'Presiden Soekarno memberi mandat pemulihan keamanan kepada Letjen Soeharto di awal transisi Orde Baru.',
-                    'answer' => 'Terbitnya Supersemar (11 Maret 1966)',
-                    'order_no' => 1,
+                    'game_type' => 'susun_kata',
+                    'clue_text' => 'Surat Perintah 11 Maret 1966 dari Presiden Soekarno kepada Letjen Soeharto untuk memulihkan keamanan.',
+                    'answer' => 'SUPERSEMAR',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Berkat program Revolusi Hijau dan Repelita, Indonesia meraih penghargaan FAO dalam pemenuhan pangan.',
-                    'answer' => 'Pencapaian Swasembada Beras (1984)',
-                    'order_no' => 2,
+                    'game_type' => 'susun_kata',
+                    'clue_text' => 'Presiden RI kedua yang memimpin masa pemerintahan Orde Baru selama 32 tahun (1968–1998).',
+                    'answer' => 'SOEHARTO',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Presiden Soeharto mengundurkan diri dan digantikan B.J. Habibie menandai lahirnya era demokratisasi.',
-                    'answer' => 'Dimulainya Era Reformasi (21 Mei 1998)',
-                    'order_no' => 3,
+                    'game_type' => 'susun_kata',
+                    'clue_text' => 'Era perubahan demokratisasi, otonomi daerah, dan kebebasan pers yang dimulai sejak 21 Mei 1998.',
+                    'answer' => 'REFORMASI',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Rakyat Indonesia untuk pertama kalinya memilih Presiden dan Wakil Presiden secara langsung.',
-                    'answer' => 'Pemilu Presiden Langsung Pertama (2004)',
-                    'order_no' => 4,
+                    'game_type' => 'susun_kata',
+                    'clue_text' => 'Presiden RI ketiga yang mengesahkan UU Pers, membuka pemilu multipartai 1999, dan otonomi daerah.',
+                    'answer' => 'HABIBIE',
+                    'order_no' => null,
                 ],
                 [
-                    'clue_text' => 'Indonesia memimpin forum ekonomi dunia negara-negara utama di Nusa Dua, Bali.',
-                    'answer' => 'Presidensi KTT G20 Indonesia di Bali (2022)',
-                    'order_no' => 5,
+                    'game_type' => 'susun_kata',
+                    'clue_text' => 'Presiden wanita pertama Republik Indonesia yang mengawal berdirinya KPK, MK, dan Pemilu langsung 2004.',
+                    'answer' => 'MEGAWATI',
+                    'order_no' => null,
                 ],
             ],
         ];
 
-        foreach ($missingKronologiByChapter as $chapterOrder => $items) {
+        foreach ($itemsByChapter as $chapterOrder => $items) {
             $chapter = $chapters->get($chapterOrder);
             if (! $chapter) {
-                continue;
-            }
-
-            if ($chapter->gameItems()->where('game_type', 'kronologi')->count() >= 2) {
                 continue;
             }
 
             foreach ($items as $item) {
                 GameItem::create([
                     'chapter_id' => $chapter->id,
-                    'game_type' => 'kronologi',
+                    'game_type' => $item['game_type'],
                     'clue_text' => $item['clue_text'],
                     'image_url' => null,
                     'answer' => $item['answer'],
                     'order_no' => $item['order_no'],
                     'created_by' => $guru->id,
                 ]);
-            }
-        }
-    }
-
-    private function restorePreviousBab1To5Items($chapters, int $guruId): void
-    {
-        $overwrittenTebakByChapter = [
-            1 => ['Pangeran Diponegoro', 'Cut Nyak Dien'],
-            2 => ['Wahidin Sudirohusodo', 'Ki Hajar Dewantara', 'H.O.S. Tjokroaminoto'],
-            3 => ['Supriyadi', 'Laksamana Tadashi Maeda', 'Sayuti Melik'],
-            4 => ['Bung Tomo', 'Jenderal Soedirman', 'Sjafruddin Prawiranegara'],
-            5 => ['Mohammad Hatta', 'Djuanda Kartawidjaja', 'Ali Sastroamidjojo'],
-        ];
-
-        $deletedCounts = [];
-        foreach ($overwrittenTebakByChapter as $chapterOrder => $answers) {
-            if ($chapter = $chapters->get($chapterOrder)) {
-                $deletedCounts[$chapterOrder] = GameItem::where('chapter_id', $chapter->id)
-                    ->where('game_type', 'tebak')
-                    ->whereIn('answer', $answers)
-                    ->delete();
-            }
-        }
-
-        $originalTebakItems = [
-            1 => [
-                [
-                    'clue_text' => 'Pemimpin ekspedisi pertama Belanda yang berlabuh di Banten pada tahun 1596.',
-                    'answer' => 'Cornelis de Houtman',
-                ],
-                [
-                    'clue_text' => 'Gubernur Jenderal yang membangun Jalan Raya Pos dari Anyer hingga Panarukan.',
-                    'answer' => 'Herman Willem Daendels',
-                ],
-                [
-                    'clue_text' => 'Pengarang buku Max Havelaar dengan nama pena Multatuli yang mengkritik Tanam Paksa.',
-                    'answer' => 'Eduard Douwes Dekker',
-                ],
-            ],
-            2 => [
-                [
-                    'clue_text' => 'Pemimpin perang besar di Jawa tahun 1825–1830 yang dipicu pemasangan patok jalan di tanah makam leluhurnya.',
-                    'answer' => 'Pangeran Diponegoro',
-                ],
-                [
-                    'clue_text' => 'Raja Gowa yang dijuluki Ayam Jantan dari Timur karena gigih menentang monopoli VOC.',
-                    'answer' => 'Sultan Hasanuddin',
-                ],
-                [
-                    'clue_text' => 'Pahlawan wanita dari Aceh yang melanjutkan perjuangan melawan Belanda setelah gugurnya Teuku Umar.',
-                    'answer' => 'Cut Nyak Dien',
-                ],
-            ],
-            3 => [
-                [
-                    'clue_text' => 'Tokoh penggagas berdirinya organisasi pergerakan modern pertama Budi Utomo.',
-                    'answer' => 'Wahidin Sudirohusodo',
-                ],
-                [
-                    'clue_text' => 'Bapak Pendidikan Nasional Indonesia yang mendirikan perguruan Taman Siswa pada tahun 1922.',
-                    'answer' => 'Ki Hajar Dewantara',
-                ],
-            ],
-            4 => [
-                [
-                    'clue_text' => 'Pemimpin pemberontakan tentara PETA di Blitar melawan kekejaman Jepang pada Februari 1945.',
-                    'answer' => 'Supriyadi',
-                ],
-            ],
-            5 => [
-                [
-                    'clue_text' => 'Tokoh yang mengetik naskah Proklamasi Kemerdekaan Indonesia pada dini hari 17 Agustus 1945.',
-                    'answer' => 'Sayuti Melik',
-                ],
-            ],
-        ];
-
-        foreach ($originalTebakItems as $chapterOrder => $items) {
-            $chapter = $chapters->get($chapterOrder);
-            if (! $chapter) {
-                continue;
-            }
-
-            $wasOverwritten = ($deletedCounts[$chapterOrder] ?? 0) > 0;
-            $hasExistingTebak = $chapter->gameItems()->where('game_type', 'tebak')->count() > 0;
-            if ($hasExistingTebak && ! $wasOverwritten) {
-                continue;
-            }
-
-            foreach ($items as $item) {
-                GameItem::firstOrCreate(
-                    [
-                        'chapter_id' => $chapter->id,
-                        'game_type' => 'tebak',
-                        'answer' => $item['answer'],
-                    ],
-                    [
-                        'clue_text' => $item['clue_text'],
-                        'image_url' => null,
-                        'order_no' => null,
-                        'created_by' => $guruId,
-                    ]
-                );
-            }
-        }
-
-        $originalKronologiBab1And5 = [
-            1 => [
-                'marker' => 'Pembangunan Jalan Raya Pos (1808)',
-                'items' => [
-                    [
-                        'clue_text' => '1453 — Konstantinopel jatuh ke tangan Turki Usmani sehingga jalur dagang darat terputus.',
-                        'answer' => 'Jatuhnya Konstantinopel (1453)',
-                        'order_no' => 1,
-                    ],
-                    [
-                        'clue_text' => '1511 — Armada Portugis pimpinan Alfonso de Albuquerque menaklukkan Malaka.',
-                        'answer' => 'Portugis Menaklukkan Malaka (1511)',
-                        'order_no' => 2,
-                    ],
-                    [
-                        'clue_text' => '1596 — Ekspedisi Belanda pimpinan Cornelis de Houtman tiba di Banten.',
-                        'answer' => 'Belanda Tiba di Banten (1596)',
-                        'order_no' => 3,
-                    ],
-                    [
-                        'clue_text' => '1602 — Serikat dagang Belanda VOC resmi didirikan dengan hak oktroi.',
-                        'answer' => 'Berdirinya VOC (1602)',
-                        'order_no' => 4,
-                    ],
-                    [
-                        'clue_text' => '1830 — Pemerintah kolonial Hindia Belanda memberlakukan Sistem Tanam Paksa.',
-                        'answer' => 'Penerapan Sistem Tanam Paksa (1830)',
-                        'order_no' => 5,
-                    ],
-                ],
-            ],
-            5 => [
-                'marker' => 'Penerbitan Oeang Republik Indonesia / ORI (1946)',
-                'items' => [
-                    [
-                        'clue_text' => '14–15 Agustus 1945 — Jepang menyerah tanpa syarat kepada Sekutu dan golongan muda mendesak proklamasi.',
-                        'answer' => 'Jepang Menyerah kepada Sekutu',
-                        'order_no' => 1,
-                    ],
-                    [
-                        'clue_text' => '16 Agustus 1945 dini hari — Soekarno dan Hatta diamankan golongan muda ke Rengasdengklok.',
-                        'answer' => 'Peristiwa Rengasdengklok',
-                        'order_no' => 2,
-                    ],
-                    [
-                        'clue_text' => '16 Agustus 1945 malam — Perumusan naskah proklamasi di rumah Laksamana Maeda.',
-                        'answer' => 'Perumusan Teks Proklamasi',
-                        'order_no' => 3,
-                    ],
-                    [
-                        'clue_text' => '17 Agustus 1945 — Pembacaan teks Proklamasi Kemerdekaan di Jalan Pegangsaan Timur No. 56.',
-                        'answer' => 'Proklamasi Kemerdekaan Indonesia',
-                        'order_no' => 4,
-                    ],
-                    [
-                        'clue_text' => '18 Agustus 1945 — PPKI mengesahkan UUD 1945 dan memilih Soekarno-Hatta sebagai Presiden dan Wakil Presiden.',
-                        'answer' => 'Sidang Pertama PPKI',
-                        'order_no' => 5,
-                    ],
-                ],
-            ],
-        ];
-
-        foreach ($originalKronologiBab1And5 as $chapterOrder => $config) {
-            $chapter = $chapters->get($chapterOrder);
-            if (! $chapter) {
-                continue;
-            }
-
-            $currentCount = $chapter->gameItems()->where('game_type', 'kronologi')->count();
-            $hasOverwrittenData = $chapter->gameItems()
-                ->where('game_type', 'kronologi')
-                ->where('answer', $config['marker'])
-                ->exists();
-
-            if ($currentCount >= 2 && ! $hasOverwrittenData) {
-                continue;
-            }
-
-            foreach ($config['items'] as $item) {
-                GameItem::updateOrCreate(
-                    [
-                        'chapter_id' => $chapter->id,
-                        'game_type' => 'kronologi',
-                        'order_no' => $item['order_no'],
-                    ],
-                    [
-                        'clue_text' => $item['clue_text'],
-                        'image_url' => null,
-                        'answer' => $item['answer'],
-                        'created_by' => $guruId,
-                    ]
-                );
             }
         }
     }

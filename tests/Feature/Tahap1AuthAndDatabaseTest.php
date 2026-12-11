@@ -29,8 +29,12 @@ class Tahap1AuthAndDatabaseTest extends TestCase
         $this->assertSame(33, Material::count());
         $this->assertSame(6, Quiz::count());
         $this->assertSame(35, Question::count());
-        $this->assertSame(18, GameItem::where('game_type', 'tebak')->count());
-        $this->assertSame(30, GameItem::where('game_type', 'kronologi')->count());
+        $this->assertSame(5, GameItem::where('game_type', 'tebak')->count());
+        $this->assertSame(6, GameItem::where('game_type', 'memori')->count());
+        $this->assertSame(5, GameItem::where('game_type', 'kronologi')->count());
+        $this->assertSame(6, GameItem::where('game_type', 'benar_salah')->count());
+        $this->assertSame(5, GameItem::where('game_type', 'petunjuk_bertahap')->count());
+        $this->assertSame(5, GameItem::where('game_type', 'susun_kata')->count());
         $this->assertSame(5, Attempt::count());
 
         $siswa1 = User::where('email', 'siswa1@gmail.com')->firstOrFail();

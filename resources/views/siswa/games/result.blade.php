@@ -10,7 +10,10 @@
             <span class="badge bg-pastify-primary mb-2">Bab {{ $chapter->order }}: {{ $chapter->title }}</span>
             <h2 class="h4 fw-bold font-serif-history mb-1">{{ $gameLabel }}</h2>
             <p class="text-muted mb-0">
-                Benar: <strong>{{ $correctCount }} dari {{ $totalItems }}</strong> (&times; 10 poin)
+                Benar / Cocok: <strong>{{ $correctCount }} dari {{ $totalItems }}</strong>
+                @if (! empty($note))
+                    <br><span class="small">{{ $note }}</span>
+                @endif
             </p>
         </div>
         <div class="text-center px-4 py-3 bg-white rounded border">
@@ -21,7 +24,7 @@
 </div>
 
 <div class="d-flex flex-wrap gap-2 mb-4">
-    <a href="{{ $gameType === 'tebak' ? route('siswa.games.tebak.play', $chapter) : route('siswa.games.kronologi.play', $chapter) }}" class="btn btn-primary btn-lg">
+    <a href="{{ route('siswa.games.' . $gameType . '.play', $chapter) }}" class="btn btn-primary btn-lg">
         <i class="bi bi-arrow-repeat me-1"></i> Main Lagi
     </a>
     <a href="{{ route('siswa.leaderboard', ['game_type' => $gameType, 'chapter_id' => $chapter->id]) }}" class="btn btn-outline-primary btn-lg">
@@ -39,14 +42,15 @@
             <table class="table table-bordered align-middle mb-0">
                 <thead>
                     <tr>
-                        <th>{{ $gameType === 'kronologi' ? 'Posisi' : 'Petunjuk' }}</th>
+                        <th>{{ $gameType === 'kronologi' ? 'Posisi' : 'Petunjuk / Pernyataan' }}</th>
                         <th>Jawaban Anda</th>
                         <th>Kunci Jawaban</th>
-                        <th>Status</th>
+                        <th>Poin</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach ($reviews as $review)
+                        @php $pts = $review['points'] ?? ($review['is_correct'] ? 10 : 0); @endphp
                         <tr>
                             <td>
                                 @if ($gameType === 'kronologi')
@@ -59,7 +63,7 @@
                             <td class="fw-semibold">{{ $review['correct_answer'] }}</td>
                             <td>
                                 @if ($review['is_correct'])
-                                    <span class="badge bg-success">+10 poin</span>
+                                    <span class="badge bg-success">+{{ $pts }} poin</span>
                                 @else
                                     <span class="badge bg-danger">0 poin</span>
                                 @endif

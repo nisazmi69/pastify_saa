@@ -10,10 +10,8 @@ use App\Models\Quiz;
 use App\Models\SchoolClass;
 use App\Models\User;
 use App\Services\QuizResultQueryService;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\View\View;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -82,23 +80,6 @@ class ResultController extends Controller
         return Excel::download(new QuizResultsExport($filters), $filename);
     }
 
-    public function exportPdf(Request $request, QuizResultQueryService $queryService): Response
-    {
-        $filters = $this->extractFilters($request);
-        $attempts = $queryService->buildQuery($filters, applySorting: true)->get();
-        $averageScore = $attempts->isNotEmpty() ? round((float) $attempts->avg('score'), 1) : 0;
-
-        $pdf = Pdf::loadView('guru.results.pdf', [
-            'attempts' => $attempts,
-            'averageScore' => $averageScore,
-            'printedAt' => now()->format('d/m/Y H:i') . ' WIB',
-            'printedBy' => $request->user()->name,
-            'filterSummary' => $this->buildFilterSummary($filters),
-        ])->setPaper('a4', 'landscape');
-
-        return $pdf->download('rekap-nilai-kuis-' . now()->format('Ymd-His') . '.pdf');
-    }
-
     /**
      * @return array<string, mixed>
      */
@@ -113,45 +94,5 @@ class ResultController extends Controller
             'date_to',
             'sort_by',
         ]);
-    }
-
-    /**
-     * @param  array<string, mixed>  $filters
-     */
-    private function buildFilterSummary(array $filters): string
-    {
-        $parts = [];
-
-        if (! empty($filters['chapter_id'])) {
-            $chapter = Chapter::find($filters['chapter_id']);
-            if ($chapter) {
-                $parts[] = "Bab {$chapter->order}: {$chapter->title}";
-            }
-        }
-        if (! empty($filters['quiz_id'])) {
-            $quiz = Quiz::find($filters['quiz_id']);
-            if ($quiz) {
-                $parts[] = "Kuis: {$quiz->title}";
-            }
-        }
-        if (! empty($filters['class_id'])) {
-            $class = SchoolClass::find($filters['class_id']);
-            if ($class) {
-                $parts[] = "Kelas: {$class->name}";
-            }
-        }
-        if (! empty($filters['user_id'])) {
-            $student = User::find($filters['user_id']);
-            if ($student) {
-                $parts[] = "Siswa: {$student->name}";
-            }
-        }
-        if (! empty($filters['date_from']) || ! empty($filters['date_to'])) {
-            $from = $filters['date_from'] ?: '...';
-            $to = $filters['date_to'] ?: '...';
-            $parts[] = "Tanggal: {$from} s/d {$to}";
-        }
-
-        return empty($parts) ? 'Semua Data (Tanpa Filter)' : implode(' | ', $parts);
     }
 }

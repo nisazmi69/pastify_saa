@@ -60,7 +60,6 @@ class Tahap6FullFlowAndCrossRoleTest extends TestCase
             route('guru.game-items.show', $gameItem),
             route('guru.results.index'),
             route('guru.results.export.excel'),
-            route('guru.results.export.pdf'),
             route('guru.results.show', $attempt),
         ];
 
@@ -83,7 +82,11 @@ class Tahap6FullFlowAndCrossRoleTest extends TestCase
             route('siswa.attempts.show', $attempt),
             route('siswa.games.index'),
             route('siswa.games.tebak.play', $chapter),
+            route('siswa.games.memori.play', $chapter),
             route('siswa.games.kronologi.play', $chapter),
+            route('siswa.games.benar_salah.play', $chapter),
+            route('siswa.games.petunjuk_bertahap.play', $chapter),
+            route('siswa.games.susun_kata.play', $chapter),
             route('siswa.leaderboard'),
         ];
 
